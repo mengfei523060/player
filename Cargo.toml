@@ -1,0 +1,30 @@
+[package]
+name = "player"
+version = "0.1.0"
+edition = "2021"
+description = "Cross-platform terminal music player (rodio + symphonia + cpal)"
+
+# 独立包：显式声明为空 workspace 根，避免被上层目录意外收编
+[workspace]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.28"
+ratatui = "0.29"
+# 仅播放（playback），不需要录音（recording）与抖动（dither）
+# 解码格式：mp3 / mp4(AAC) / flac / vorbis(ogg) / wav + aiff + alac(m4a)
+rodio = { version = "0.23", default-features = false, features = [
+    "playback",
+    "flac",
+    "mp3",
+    "mp4",
+    "vorbis",
+    "wav",
+    "symphonia-aiff",
+    "symphonia-alac",
+] }
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
